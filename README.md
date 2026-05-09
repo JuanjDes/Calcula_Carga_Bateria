@@ -5,7 +5,7 @@
 
 # ⚡ Calculadora de Carga Wattson
 
-### Calcula a cuántos amperios cargar una batería según el porcentaje actual, el objetivo y las horas disponibles.
+### Calcula a cuántos amperios cargar una batería según su capacidad, el porcentaje actual, el objetivo y las horas disponibles.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -21,8 +21,9 @@
 
 **Calculadora de Carga Wattson** es una aplicación web sencilla, rápida y responsive que ayuda a estimar los **amperios necesarios** para cargar una batería desde un porcentaje actual hasta un porcentaje objetivo dentro de un tiempo determinado.
 
-La aplicación está pensada para introducir tres datos:
+La aplicación está pensada para introducir cuatro datos:
 
+- 🔋 **Capacidad de batería** en kWh.
 - 🔋 **Batería actual** en porcentaje.
 - 🎯 **Batería objetivo** en porcentaje.
 - ⏱️ **Horas disponibles** para realizar la carga.
@@ -35,7 +36,7 @@ Con esa información, calcula la intensidad aproximada en amperios que habría q
 
 | Característica | Descripción |
 |---|---|
-| ⚡ Cálculo automático | Estima los amperios necesarios para alcanzar la carga objetivo. |
+| ⚡ Cálculo automático | Estima los amperios necesarios para alcanzar la carga objetivo según la capacidad de la batería. |
 | 🛡️ Validación de datos | Comprueba porcentajes válidos, horas positivas y objetivo mayor que la carga actual. |
 | 🚦 Avisos inteligentes | Muestra advertencias si se supera el máximo permitido de amperios. |
 | 📱 Diseño responsive | Se adapta a móviles, tablets y escritorio. |
@@ -53,6 +54,7 @@ Con esa información, calcula la intensidad aproximada en amperios que habría q
 │              Calcula carga Wattson            │
 │  Calcula a cuántos amperios cargar la batería │
 │                                              │
+│  Capacidad batería      [ Ej: 200       ]     │
 │  Batería actual (%)     [ Ej: 20        ]     │
 │  Batería objetivo (%)   [ Ej: 100       ]     │
 │  Horas disponibles      [ Ej: 3         ]     │
@@ -75,34 +77,38 @@ La aplicación utiliza estos valores de referencia definidos en `app.js`:
 ```js
 const MAX_AMPS = 150;
 const FULL_CHARGE_HOURS_AT_MAX = 2;
+const REFERENCE_BATTERY_CAPACITY_KWH = 200;
 ```
 
 Esto significa que:
 
 - El máximo permitido es **150 A**.
-- Una carga completa al máximo se estima en **2 horas**.
+- Una carga completa al máximo se estima en **2 horas** para una batería de referencia de **200 kWh**.
+- Si introduces otra capacidad, el cálculo escala proporcionalmente.
 
 La fórmula utilizada es:
 
 ```text
 amperios requeridos =
-MAX_AMPS × FULL_CHARGE_HOURS_AT_MAX × porcentaje_a_cargar / horas_disponibles
+MAX_AMPS × FULL_CHARGE_HOURS_AT_MAX × factor_capacidad × porcentaje_a_cargar / horas_disponibles
 ```
 
 Donde:
 
 ```text
+factor_capacidad = capacidad_batería_kWh / 200
 porcentaje_a_cargar = (batería_objetivo - batería_actual) / 100
 ```
 
 ### Ejemplo
 
-Si quieres cargar del **20%** al **100%** en **3 horas**:
+Si quieres cargar una batería de **200 kWh** del **20%** al **100%** en **3 horas**:
 
 ```text
+factor capacidad = 200 / 200 = 1
 porcentaje a cargar = (100 - 20) / 100 = 0.8
 
-amperios = 150 × 2 × 0.8 / 3
+amperios = 150 × 2 × 1 × 0.8 / 3
 amperios = 80 A
 ```
 
@@ -172,6 +178,7 @@ http://localhost:8000
 La app comprueba que:
 
 - Los porcentajes estén entre **0 y 100**.
+- La capacidad de batería sea un número válido y mayor que **0 kWh**.
 - La batería objetivo sea **mayor** que la batería actual.
 - Las horas disponibles sean un número válido y mayor que **0**.
 - El resultado no sobrepase el límite de **150 A** sin avisar al usuario.

@@ -20,6 +20,19 @@
     </center>
       <form id="chargeForm">
         <label>
+          Capacidad de batería (kWh)
+          <input
+            type="number"
+            id="batteryCapacity"
+            min="0.1"
+            step="0.1"
+            value="200"
+            placeholder="Ej: 200"
+            required
+          />
+        </label>
+
+        <label>
           Batería actual (%)
           <input
             type="number"

@@ -2,6 +2,7 @@
 
 const MAX_AMPS = 150;
 const FULL_CHARGE_HOURS_AT_MAX = 2;
+const REFERENCE_BATTERY_CAPACITY_KWH = 200;
 
 const form = document.getElementById("chargeForm");
 const result = document.getElementById("result");
@@ -9,11 +10,17 @@ const result = document.getElementById("result");
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
+  const batteryCapacity = Number(document.getElementById("batteryCapacity").value);
   const currentBattery = Number(document.getElementById("currentBattery").value);
   const targetBattery = Number(document.getElementById("targetBattery").value);
   const hours = Number(document.getElementById("hours").value);
 
   result.className = "result";
+
+  if (!Number.isFinite(batteryCapacity) || batteryCapacity <= 0) {
+    showResult("error", "Introduce una capacidad de batería válida en kWh.");
+    return;
+  }
 
   if (!isValidPercentage(currentBattery) || !isValidPercentage(targetBattery)) {
     showResult("error", "Los porcentajes deben estar entre 0 y 100.");
@@ -31,16 +38,17 @@ form.addEventListener("submit", (event) => {
   }
 
   const percentToCharge = (targetBattery - currentBattery) / 100;
+  const capacityFactor = batteryCapacity / REFERENCE_BATTERY_CAPACITY_KWH;
   const requiredAmps =
-    (MAX_AMPS * FULL_CHARGE_HOURS_AT_MAX * percentToCharge) / hours;
+    (MAX_AMPS * FULL_CHARGE_HOURS_AT_MAX * capacityFactor * percentToCharge) / hours;
 
-  const estimatedHoursAtMax = FULL_CHARGE_HOURS_AT_MAX * percentToCharge;
+  const estimatedHoursAtMax = FULL_CHARGE_HOURS_AT_MAX * capacityFactor * percentToCharge;
 
   if (requiredAmps > MAX_AMPS) {
     showResult(
       "warning",
       `
-        <p>Para cargar del ${currentBattery}% al ${targetBattery}% en ${hours} h necesitarías:</p>
+        <p>Para cargar una batería de ${batteryCapacity} kWh del ${currentBattery}% al ${targetBattery}% en ${hours} h necesitarías:</p>
         <p><strong>${requiredAmps.toFixed(1)} A</strong></p>
         <p>Pero el máximo permitido es ${MAX_AMPS} A.</p>
         <p>Tiempo mínimo aproximado a ${MAX_AMPS} A: <strong>${estimatedHoursAtMax.toFixed(2)} h</strong></p>
@@ -52,7 +60,7 @@ form.addEventListener("submit", (event) => {
   showResult(
     "ok",
     `
-      <p>Para cargar del ${currentBattery}% al ${targetBattery}% en ${hours} h:</p>
+      <p>Para cargar una batería de ${batteryCapacity} kWh del ${currentBattery}% al ${targetBattery}% en ${hours} h:</p>
       <p>Poner aproximadamente:</p>
       <p><strong>${requiredAmps.toFixed(1)} A</strong></p>
       <p>Equivale a cargar un ${(percentToCharge * 100).toFixed(0)}% de batería.</p>
