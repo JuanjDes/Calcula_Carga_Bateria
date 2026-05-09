@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Calculadora de Carga</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+    <center>
+      <h1>Calcula carga Wattson</h1>
+      <p class="subtitle">
+        Calcula a cuántos amperios cargar la batería según el tiempo disponible.
+      </p>
+    </center>
+      <form id="chargeForm">
+        <label>
+          Batería actual (%)
+          <input
+            type="number"
+            id="currentBattery"
+            min="0"
+            max="100"
+            step="1"
+            placeholder="Ej: 20"
+            required
+          />
+        </label>
+
+        <label>
+          Batería objetivo (%)
+          <input
+            type="number"
+            id="targetBattery"
+            min="1"
+            max="100"
+            step="1"
+            placeholder="Ej: 100"
+            required
+          />
+        </label>
+
+        <label>
+          Horas disponibles
+          <input
+            type="number"
+            id="hours"
+            min="0.1"
+            step="0.1"
+            placeholder="Ej: 3"
+            required
+          />
+        </label>
+
+        <button type="submit">Calcular amperios</button>
+      </form>
+
+      <section id="result" class="result hidden"></section>
+    </section>
+  </main>
+</body>
+</html>
