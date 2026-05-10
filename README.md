@@ -5,7 +5,7 @@
 
 # ⚡ Calculadora de Carga Wattson
 
-### Calcula a cuántos amperios cargar una batería según su capacidad, el porcentaje actual, el objetivo y las horas disponibles.
+### Calcula a cuántos amperios cargar una batería según el modelo seleccionado, el porcentaje actual, el objetivo y las horas disponibles.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -21,9 +21,9 @@
 
 **Calculadora de Carga Wattson** es una aplicación web sencilla, rápida y responsive que ayuda a estimar los **amperios necesarios** para cargar una batería desde un porcentaje actual hasta un porcentaje objetivo dentro de un tiempo determinado.
 
-La aplicación está pensada para introducir cuatro datos:
+La aplicación está pensada para introducir estos datos:
 
-- 🔋 **Capacidad de batería** en kWh.
+- 🔋 **Modelo de batería**: W2_3 (200 kWh), W4 (175 kWh) o C-GO (165 kWh).
 - 🔋 **Batería actual** en porcentaje.
 - 🎯 **Batería objetivo** en porcentaje.
 - ⏱️ **Horas disponibles** para realizar la carga.
@@ -36,7 +36,7 @@ Con esa información, calcula la intensidad aproximada en amperios que habría q
 
 | Característica | Descripción |
 |---|---|
-| ⚡ Cálculo automático | Estima los amperios necesarios para alcanzar la carga objetivo según la capacidad de la batería. |
+| ⚡ Cálculo automático | Estima los amperios necesarios para alcanzar la carga objetivo según el modelo de batería seleccionado. |
 | 🛡️ Validación de datos | Comprueba porcentajes válidos, horas positivas y objetivo mayor que la carga actual. |
 | 🚦 Avisos inteligentes | Muestra advertencias si se supera el máximo permitido de amperios. |
 | 📱 Diseño responsive | Se adapta a móviles, tablets y escritorio. |
@@ -54,7 +54,7 @@ Con esa información, calcula la intensidad aproximada en amperios que habría q
 │              Calcula carga Wattson            │
 │  Calcula a cuántos amperios cargar la batería │
 │                                              │
-│  Capacidad batería      [ Ej: 200       ]     │
+│  Modelo batería         (•) W2_3 ( ) W4 ( ) C-GO │
 │  Batería actual (%)     [ Ej: 20        ]     │
 │  Batería objetivo (%)   [ Ej: 100       ]     │
 │  Horas disponibles      [ Ej: 3         ]     │
@@ -84,7 +84,7 @@ Esto significa que:
 
 - El máximo permitido es **150 A**.
 - Una carga completa al máximo se estima en **2 horas** para una batería de referencia de **200 kWh**.
-- Si introduces otra capacidad, el cálculo escala proporcionalmente.
+- El cálculo escala proporcionalmente según la capacidad del modelo seleccionado.
 
 La fórmula utilizada es:
 
@@ -102,7 +102,7 @@ porcentaje_a_cargar = (batería_objetivo - batería_actual) / 100
 
 ### Ejemplo
 
-Si quieres cargar una batería de **200 kWh** del **20%** al **100%** en **3 horas**:
+Si quieres cargar el modelo **W2_3 (200 kWh)** del **20%** al **100%** en **3 horas**:
 
 ```text
 factor capacidad = 200 / 200 = 1
@@ -178,7 +178,7 @@ http://localhost:8000
 La app comprueba que:
 
 - Los porcentajes estén entre **0 y 100**.
-- La capacidad de batería sea un número válido y mayor que **0 kWh**.
+- El modelo de batería seleccionado tenga una capacidad válida.
 - La batería objetivo sea **mayor** que la batería actual.
 - Las horas disponibles sean un número válido y mayor que **0**.
 - El resultado no sobrepase el límite de **150 A** sin avisar al usuario.

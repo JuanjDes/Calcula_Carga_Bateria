@@ -47,6 +47,33 @@ label {
   font-weight: bold;
 }
 
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.battery-models {
+  display: grid;
+  gap: 10px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #42586d;
+  border-radius: 10px;
+  background: #0f1720;
+  cursor: pointer;
+}
+
 input {
   width: 100%;
   padding: 12px;
@@ -55,6 +82,12 @@ input {
   background: #0f1720;
   color: #ffffff;
   font-size: 16px;
+}
+
+input[type="radio"] {
+  width: auto;
+  padding: 0;
+  accent-color: #4fb3ff;
 }
 
 input:focus {
@@ -143,6 +176,15 @@ button:hover {
 
   form {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .battery-models {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .battery-models legend {
+    grid-column: 1 / -1;
   }
 
   button,

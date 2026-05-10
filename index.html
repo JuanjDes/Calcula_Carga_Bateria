@@ -19,18 +19,24 @@
       </p>
     </center>
       <form id="chargeForm">
-        <label>
-          Capacidad de batería (kWh)
-          <input
-            type="number"
-            id="batteryCapacity"
-            min="0.1"
-            step="0.1"
-            value="200"
-            placeholder="Ej: 200"
-            required
-          />
-        </label>
+        <fieldset class="battery-models">
+          <legend>Modelo de batería</legend>
+
+          <label class="radio-option">
+            <input type="radio" name="batteryCapacity" value="200" checked />
+            W2_3
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="batteryCapacity" value="175" />
+            W4
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="batteryCapacity" value="165" />
+            C-GO
+          </label>
+        </fieldset>
 
         <label>
           Batería actual (%)

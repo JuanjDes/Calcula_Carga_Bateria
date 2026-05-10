@@ -10,7 +10,9 @@ const result = document.getElementById("result");
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const batteryCapacity = Number(document.getElementById("batteryCapacity").value);
+  const selectedBatteryModel = document.querySelector('input[name="batteryCapacity"]:checked');
+  const batteryCapacity = Number(selectedBatteryModel?.value);
+  const batteryModelName = selectedBatteryModel?.parentElement.textContent.trim();
   const currentBattery = Number(document.getElementById("currentBattery").value);
   const targetBattery = Number(document.getElementById("targetBattery").value);
   const hours = Number(document.getElementById("hours").value);
@@ -18,7 +20,7 @@ form.addEventListener("submit", (event) => {
   result.className = "result";
 
   if (!Number.isFinite(batteryCapacity) || batteryCapacity <= 0) {
-    showResult("error", "Introduce una capacidad de batería válida en kWh.");
+    showResult("error", "Selecciona un modelo de batería válido.");
     return;
   }
 
@@ -48,7 +50,7 @@ form.addEventListener("submit", (event) => {
     showResult(
       "warning",
       `
-        <p>Para cargar una batería de ${batteryCapacity} kWh del ${currentBattery}% al ${targetBattery}% en ${hours} h necesitarías:</p>
+        <p>Para cargar el modelo ${batteryModelName} (${batteryCapacity} kWh) del ${currentBattery}% al ${targetBattery}% en ${hours} h necesitarías:</p>
         <p><strong>${requiredAmps.toFixed(1)} A</strong></p>
         <p>Pero el máximo permitido es ${MAX_AMPS} A.</p>
         <p>Tiempo mínimo aproximado a ${MAX_AMPS} A: <strong>${estimatedHoursAtMax.toFixed(2)} h</strong></p>
@@ -60,7 +62,7 @@ form.addEventListener("submit", (event) => {
   showResult(
     "ok",
     `
-      <p>Para cargar una batería de ${batteryCapacity} kWh del ${currentBattery}% al ${targetBattery}% en ${hours} h:</p>
+      <p>Para cargar el modelo ${batteryModelName} (${batteryCapacity} kWh) del ${currentBattery}% al ${targetBattery}% en ${hours} h:</p>
       <p>Poner aproximadamente:</p>
       <p><strong>${requiredAmps.toFixed(1)} A</strong></p>
       <p>Equivale a cargar un ${(percentToCharge * 100).toFixed(0)}% de batería.</p>
